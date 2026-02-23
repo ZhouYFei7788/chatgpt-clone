@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HVAC Engineer | 暖通测试交付专家</title>
+
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 引入字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- 引入 Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- 配置 Tailwind 主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        background: '#09090b', // Zinc-950
+                        surface: '#18181b',    // Zinc-900
+                        border: '#27272a',     // Zinc-800
+                        muted: '#a1a1aa',      // Zinc-400
+                        accent: '#3b82f6',     // Blue-500 (暖通冷色调)
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.1); /* 蓝色微光 */
+            border-color: #3f3f46;
+        }
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        /* 展开动画类 */
+        .details-content {
+            transition: all 0.5s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .expanded .details-content {
+            max-height: 500px; /* 足够展示内容的高度 */
+            opacity: 1;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .chevron-icon {
+            transition: transform 0.3s ease;
+        }
+        .expanded .chevron-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-background text-white font-sans antialiased selection:bg-blue-500 selection:text-white min-h-screen flex flex-col">
+
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 border-b border-white/5 bg-background/70 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="#" class="font-mono text-lg font-bold tracking-tighter text-blue-400 hover:text-blue-300 transition-colors">
+            &lt;HVAC_Eng /&gt;
+        </a>
+        <nav class="flex items-center gap-6 text-sm font-medium text-muted">
+            <a href="#projects" class="hover:text-white transition-colors">项目经历</a>
+            <a href="#skills" class="hover:text-white transition-colors hidden sm:block">技术栈</a>
+            <a href="#" class="text-lg hover:text-white transition-colors"><i class="ri-linkedin-fill"></i></a>
+        </nav>
+    </div>
+</header>
+
+<!-- Main -->
+<main class="flex-grow pt-32 pb-20 px-6">
+
+    <!-- Hero Section -->
+    <section class="max-w-4xl mx-auto text-center mb-24">
+        <div class="inline-block px-3 py-1 mb-6 text-xs font-mono text-blue-400 border border-blue-900/50 rounded-full bg-blue-900/10">
+            Testing & Commissioning Engineer
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+            守护<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">算力心脏</span>的<br>温度防线。
+        </h1>
+        <p class="text-muted text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">
+            深耕数据中心基础设施测试。从大同火山云到中联数据，<br>
+            专注于 HVAC 系统联调、假负载测试与极致 PUE 优化。
+        </p>
+        <div class="flex justify-center gap-4">
+            <a href="#projects" class="px-8 py-3 bg-white text-black font-semibold rounded-lg hover:bg-zinc-200 transition-all">
+                查看交付项目
+            </a>
+        </div>
+    </section>
+
+    <!-- Bento Grid Projects -->
+    <section id="projects" class="max-w-6xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl font-bold tracking-tight border-l-4 border-blue-500 pl-4">核心项目交付</h2>
+            <span class="text-xs font-mono text-muted">Location: Shanxi, China</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 auto-rows-[minmax(240px,auto)]">
+
+            <!-- Project 1: Taihang Cloud (Featured + Expandable) -->
+            <article class="project-card group relative md:col-span-2 bg-surface border border-border rounded-2xl p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 transform hover:-translate-y-1 glow-hover cursor-pointer" onclick="toggleCard(this)">
+                <!-- 装饰性背景图 (模拟气流) -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+
+                <!-- 初始展示内容 -->
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="font-mono text-xs text-blue-400 border border-blue-900/30 bg-blue-900/10 px-2 py-1 rounded">Hyperscale</div>
+                        <span class="font-mono text-xs text-muted">D6, D8, D9, D10</span>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-4 flex items-center gap-2">
+                        大同火山云 · 太行算力中心
+                        <i class="ri-arrow-down-s-line chevron-icon text-muted text-xl group-hover:text-white"></i>
+                    </h3>
+                    <p class="text-muted leading-relaxed mb-4">
+                        主导四栋超大规模机楼的 HVAC 系统测试交付。完成了数千千瓦级的 IT 假负载验证（Dummy Load Test），针对大同低温气候优化自然冷却逻辑，成功解决群控系统在过渡季的震荡问题。
+                    </p>
+                </div>
+
+                <!-- 隐藏的详细内容 -->
+                <div class="details-content">
+                    <h4 class="text-sm font-bold text-white mb-3">详细职责 & 成果:</h4>
+                    <ul class="space-y-2 text-sm text-muted list-disc list-inside">
+                        <li><strong class="text-zinc-300">多栋集群交付：</strong>统筹 D6-D10 四栋机房的暖通设备单机调试 (Start-up) 与联合调试 (IST)。</li>
+                        <li><strong class="text-zinc-300">极限压力测试：</strong>执行 12h/24h 连续温升测试，在满载工况下验证精密空调的制冷响应速度与热点消除能力。</li>
+                        <li><strong class="text-zinc-300">自然冷源优化：</strong>调整板换模式 (Plate Heat Exchanger) 切入参数，在室外温度 <5℃ 时实现冷机完全停机，显著降低 PUE。</li>
+                        <li><strong class="text-zinc-300">逻辑纠偏：</strong>通过 PID 参数整定，解决了 D9 栋过渡季节加湿/除湿逻辑对抗导致的能耗浪费问题。</li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mt-auto pt-4">
+                    <span class="px-2 py-1 text-xs font-mono border border-border rounded text-zinc-300">群控逻辑验证</span>
+                    <span class="px-2 py-1 text-xs font-mono border border-border rounded text-zinc-300">IST 联调</span>
+                    <span class="px-2 py-1 text-xs font-mono border border-border rounded text-zinc-300">PUE 优化</span>
+                </div>
+            </article>
+
+            <!-- Project 2: Zhonglian Data (Expandable) -->
+            <article class="project-card group relative bg-surface border border-border rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 glow-hover cursor-pointer" onclick="toggleCard(this)">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="font-mono text-xs text-green-400 border border-green-900/30 bg-green-900/10 px-2 py-1 rounded">High Density</div>
+                        <span class="font-mono text-xs text-muted">Building 10-B</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2 flex items-center justify-between">
+                        阳高中联数据集团
+                        <i class="ri-arrow-down-s-line chevron-icon text-muted group-hover:text-white"></i>
+                    </h3>
+                    <p class="text-sm text-muted line-clamp-4 mb-2">
+                        负责 10 号楼 B 区的高密机房测试。重点攻克蓄冷罐在双路断电下的应急切换测试，利用 CFD 仿真优化冷通道气流组织。
+                    </p>
+                </div>
+
+                <!-- 隐藏的详细内容 -->
+                <div class="details-content">
+                    <ul class="space-y-2 text-xs text-muted list-disc list-inside">
+                        <li><strong class="text-zinc-300">应急冷源验证：</strong>实测蓄冷罐 (Thermal Storage) 在双路市电中断后的放冷曲线，确保冷机重启前的 15 分钟空窗期机房温升 <2℃/min。</li>
+                        <li><strong class="text-zinc-300">气流组织优化：</strong>结合 CFD 仿真与现场手持风速仪数据，调整地板出风口开度，消除局部热点。</li>
+                        <li><strong class="text-zinc-300">LOD 销项：</strong>输出完整的测试问题清单并跟踪整改闭环。</li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mt-4 pt-2">
+                    <span class="px-2 py-1 text-xs font-mono border border-border rounded text-zinc-300">气流组织</span>
+                    <span class="px-2 py-1 text-xs font-mono border border-border rounded text-zinc-300">应急演练</span>
+                </div>
+            </article>
+
+            <!-- Skill Card: Commissioning (Static) -->
+            <article class="group relative bg-surface border border-border rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 glow-hover">
+                <div>
+                    <div class="mb-4 text-blue-500"><i class="ri-thermometer-line text-2xl"></i></div>
+                    <h3 class="text-lg font-bold text-white mb-2">测试与验证 (Cx)</h3>
+                    <ul class="text-sm text-muted space-y-2 list-disc list-inside">
+                        <li>单机性能测试 (Start-up)</li>
+                        <li>100% 假负载满载测试</li>
+                        <li>热成像温度场扫描</li>
+                        <li>BA 自控逻辑 PID 整定</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Skill Card: Tools (Static) -->
+            <article class="group relative bg-surface border border-border rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 glow-hover">
+                <div>
+                    <div class="mb-4 text-purple-500"><i class="ri-tools-line text-2xl"></i></div>
+                    <h3 class="text-lg font-bold text-white mb-2">工具箱</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 text-xs font-mono bg-white/5 rounded">AutoCAD</span>
+                        <span class="px-2 py-1 text-xs font-mono bg-white/5 rounded">CFD 仿真</span>
+                        <span class="px-2 py-1 text-xs font-mono bg-white/5 rounded">Fluke 热像仪</span>
+                        <span class="px-2 py-1 text-xs font-mono bg-white/5 rounded">BMS 系统</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Summary Card (Wide) -->
+            <article class="group relative md:col-span-2 bg-gradient-to-br from-blue-900/20 to-surface border border-border rounded-2xl p-6 flex items-center justify-between transition-all duration-300 hover:border-blue-500/30 hover:-translate-y-1">
+                <div class="pr-4">
+                    <h3 class="text-xl font-bold text-white mb-2">
+                        关于我的工作哲学
+                    </h3>
+                    <p class="text-muted text-sm max-w-lg">
+                        "交付不是结束，而是稳定运行的开始。" <br>
+                        在极端气候下验证系统的鲁棒性，确保每一瓦特电力都转化为有效算力，这就是暖通测试工程师的使命。
+                    </p>
+                </div>
+                <div class="hidden sm:block text-4xl text-blue-500 opacity-50">
+                    <i class="ri-server-line"></i>
+                </div>
+            </article>
+
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-white/5 py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-muted text-sm font-mono">
+            &copy; 2025 HVAC Engineer Portfolio.
+        </div>
+        <div class="flex gap-4 text-xs font-mono text-muted">
+            <span>Datong</span>
+            <span>•</span>
+            <span>Yanggao</span>
+            <span>•</span>
+            <span>China</span>
+        </div>
+    </div>
+</footer>
+
+<!-- 交互脚本 -->
+<script>
+    function toggleCard(card) {
+        // 切换 'expanded' 类
+        card.classList.toggle('expanded');
+
+        // 可选：如果希望点击一个时关闭其他，取消注释以下代码
+        /*
+        const allCards = document.querySelectorAll('.project-card');
+        allCards.forEach(c => {
+            if (c !== card) {
+                c.classList.remove('expanded');
+            }
+        });
+        */
+    }
+</script>
+
+</body>
+</html>

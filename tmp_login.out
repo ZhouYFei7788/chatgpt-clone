@@ -1,0 +1,8 @@
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc1OTQ3NjI3NywianRpIjoiYmM3MzRlYzgtM2MxNS00NGVmLTk3YTEtYmExZDNiZTBlMjFhIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6MSwibmJmIjoxNzU5NDc2Mjc3LCJleHAiOjE3NTk1NjI2Nzd9.jkBsg_tSJBeT1B450CEgJWSlPTCsSJloXs9eVsLG7VE",
+  "user": {
+    "email": "testuser@example.com",
+    "id": 1,
+    "username": "testuser"
+  }
+}
